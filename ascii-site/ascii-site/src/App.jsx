@@ -1,0 +1,120 @@
+import { useEffect, useRef, useState } from "react";
+import { startAscii } from "./ascii.js";
+import { CONFIG } from "./config.js";
+
+// Charge une image et renvoie une Promise
+const loadImage = (src) =>
+  new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+
+export default function App() {
+  const canvasRef = useRef(null);
+  const audioRef = useRef(null);
+  const [entered, setEntered] = useState(false);   // l’écran d’accueil est-il passé ?
+  const [playing, setPlaying] = useState(false);   // la musique joue-t-elle ?
+  const [portrait, setPortrait] = useState(0);     // quel portrait est affiché
+  const [lineIdx, setLineIdx] = useState(0);       // quelle phrase est affichée
+  const [letterOpen, setLetterOpen] = useState(false);
+  const n = CONFIG.portraits.length;
+
+  // 1) MUSIQUE : on essaie de la lancer dès l’affichage.
+  //    Si le navigateur refuse (cas le plus courant), l’écran d’accueil attend un toucher.
+  useEffect(() => {
+    const audio = new Audio(CONFIG.music);
+    audio.loop = true; // rejoue en boucle quand elle est terminée
+    audio.volume = CONFIG.musicVolume;
+    audioRef.current = audio;
+    audio.addEventListener("play", () => setPlaying(true));
+    audio.addEventListener("pause", () => setPlaying(false));
+    audio.addEventListener("ended", () => { audio.currentTime = 0; audio.play(); }); // sécurité
+    audio.play().then(() => setEntered(true)).catch(() => {});
+    return () => audio.pause();
+  }, []);
+
+  // Le toucher sur « Ouvrir » lance la musique ET passe à la page
+  const enter = () => {
+    audioRef.current.play().catch(() => {});
+    setEntered(true);
+  };
+  const toggleMusic = () => {
+    const a = audioRef.current;
+    if (a.paused) a.play(); else a.pause();
+  };
+
+  // 2) PHRASES qui défilent
+  useEffect(() => {
+    if (!entered) return;
+    const id = setInterval(() => setLineIdx((i) => (i + 1) % CONFIG.lines.length), CONFIG.lineSeconds * 1000);
+    return () => clearInterval(id);
+  }, [entered]);
+
+  // 3) PORTRAIT ASCII : démarre après l’accueil, relancé à chaque changement de portrait
+  useEffect(() => {
+    if (!entered) return;
+    let stop, cancelled = false;
+    const p = CONFIG.portraits[portrait];
+    Promise.all([loadImage(p.gray), loadImage(p.color)]).then(([gray, color]) => {
+      if (!cancelled) stop = startAscii(canvasRef.current, { gray, color });
+    });
+    return () => { cancelled = true; if (stop) stop(); };
+  }, [entered, portrait]);
+
+  // 4) PHOTO SUIVANTE automatiquement (en pause quand le message est ouvert)
+  useEffect(() => {
+    if (!entered || n < 2 || letterOpen) return;
+    const id = setTimeout(() => setPortrait((i) => (i + 1) % n), CONFIG.portraitSeconds * 1000);
+    return () => clearTimeout(id);
+  }, [entered, portrait, letterOpen, n]);
+
+  return (
+    <>
+      {!entered && (
+        <div className="splash">
+          <p>{CONFIG.splashText}</p>
+          <button onClick={enter}>{CONFIG.splashButton}</button>
+        </div>
+      )}
+
+      {entered && (
+        <>
+          <button className={"music" + (playing ? "" : " off")} onClick={toggleMusic} aria-label="Musique">♪</button>
+
+          <main className="stage">
+            <p className="line" key={lineIdx}>{CONFIG.lines[lineIdx]}</p>
+
+            <canvas ref={canvasRef} />
+
+            {n > 1 && (
+              <div className="thumbs">
+                {CONFIG.portraits.map((p, i) => (
+                  <button key={i} className={"thumb" + (i === portrait ? " on" : "")} onClick={() => setPortrait(i)} aria-label={`Photo ${i + 1}`}>
+                    <img src={p.gray} alt="" />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <button className="letterBtn" onClick={() => setLetterOpen(true)}>{CONFIG.letterButton}</button>
+          </main>
+        </>
+      )}
+
+      {letterOpen && (
+        <div className="modal" onClick={() => setLetterOpen(false)}>
+          <div className="letter" onClick={(e) => e.stopPropagation()}>
+            <h2>{CONFIG.letterTitle}</h2>
+            {CONFIG.letter.map((t, i) => (
+              <p key={i} style={{ animationDelay: `${0.3 + i * 0.9}s` }}>{t}</p>
+            ))}
+            <p className="sign" style={{ animationDelay: `${0.3 + CONFIG.letter.length * 0.9}s` }}>{CONFIG.signature}</p>
+            <button onClick={() => setLetterOpen(false)}>{CONFIG.closeButton}</button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
