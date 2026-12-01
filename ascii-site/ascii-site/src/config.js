@@ -3,7 +3,7 @@
 // ═══════════════════════════════════════════════════════════
 export const CONFIG = {
   // Écran d’accueil (le toucher lance la musique : les navigateurs l’exigent)
-  splashText: "Adou, j’ai créé ce petit univers rien que pour toi.",
+  splashText: "Adou, attention : Rico pense à toi 25 fois par heure.",
   splashButton: "Ouvrir",
 
   // Phrases qui défilent doucement au-dessus du portrait
@@ -25,12 +25,13 @@ export const CONFIG = {
   letterButton: "Lire mon message",
   letterTitle: "Un petit message",
   letter: [
-    "Salut,",
-    "Je sais, c’est un peu inattendu. J’avais envie de te dire quelque chose de sincère, et je suis plus à l’aise avec du code qu’avec des mots.",
-    "Tu me fais sourire, plus que tu ne le penses.",
-    "Tu n’as rien à répondre si tu ne veux pas. Je voulais juste que tu le saches.",
+    "Salut Adou,",
+    "Je pense à toi constamment — limite, mon cerveau devrait demander des heures supplémentaires.",
+    "Je veux te rendre heureuse, et pas juste heureuse : la femme la plus heureuse du monde.",
+    "Je t’aime, je t’ai aimée, et je compte continuer à t’aimer.",
+    "Rico veut partager avec toi tout cet amour… même les dernières parts de pizza.",
   ],
-  signature: "— Ton prénom",
+  signature: "— Rico",
   closeButton: "Fermer",
 
   // Portraits : photo en gris (pour les caractères) + photo en couleur (révélée sous le doigt)
