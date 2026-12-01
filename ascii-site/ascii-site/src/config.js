@@ -3,7 +3,7 @@
 // ═══════════════════════════════════════════════════════════
 export const CONFIG = {
   // Écran d’accueil (le toucher lance la musique : les navigateurs l’exigent)
-  splashText: "Adou, attention : Rico pense à toi 25 fois par heure.",
+  splashText: "Adou, j’avais envie de te préparer une petite surprise.",
   splashButton: "Ouvrir",
 
   // Phrases qui défilent doucement au-dessus du portrait
@@ -34,10 +34,10 @@ export const CONFIG = {
   signature: "— Rico",
   closeButton: "Fermer",
 
-  // Portraits : photo en gris (pour les caractères) + photo en couleur (révélée sous le doigt)
+  // Portraits en noir et blanc, rendus en petits points
   portraits: [
-    { gray: "/portraits/p1_gray.webp", color: "/portraits/p1_face.webp" },
-    { gray: "/portraits/p2_gray.webp", color: "/portraits/p2_face.webp" },
-    { gray: "/portraits/p3_gray.webp", color: "/portraits/p3_face.webp" },
+    { gray: "/portraits/p1_gray.webp" },
+    { gray: "/portraits/p2_gray.webp" },
+    { gray: "/portraits/p3_gray.webp" },
   ],
 };

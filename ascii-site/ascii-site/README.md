@@ -1,6 +1,6 @@
 # Portrait ASCII (React + Vite)
 
-Un écran d’accueil « Ouvrir » (qui lance la musique), puis son visage qui se forme en caractères et se révèle en couleur sous le doigt.
+Un écran d’accueil « Ouvrir » (qui lance la musique), puis son portrait en noir et blanc formé de petits points animés.
 
 ## 1. Lancer
 ```bash
@@ -25,9 +25,8 @@ npm run dev        # test en local
 | Les photos                             | `src/config.js`  | `portraits` (+ dossier `public/portraits`) |
 | Les couleurs                           | `src/style.css`  | bloc `:root` tout en haut                  |
 | La police                              | `index.html` + `src/style.css` | lien Google Fonts / `font-family` |
-| La finesse des caractères              | `src/ascii.js`   | `CELL` (plus petit = plus fin)             |
+| La finesse des points                  | `src/ascii.js`   | `CELL` (plus petit = plus fin)             |
 | La zone repoussée par le doigt         | `src/ascii.js`   | `PUSH_RADIUS`                              |
-| La taille de la lentille de couleur    | `src/ascii.js`   | `const R = ...`                            |
 
 > **Changer un texte :** ouvre `src/config.js`, remplace ce qui est entre guillemets `"..."`, enregistre.
 
@@ -43,6 +42,6 @@ Les navigateurs (surtout sur téléphone) **interdisent de lancer du son sans un
   3. *Portrait* : après l’accueil, charge les deux images et lance `startAscii` (relancé à chaque changement de photo).
   4. *Photo suivante* : après `portraitSeconds`, passe à la photo suivante (en pause pendant le message).
   Le `return` dessine : l’accueil, le bouton ♪, la phrase, le portrait, les miniatures, le bouton du message.
-- **`src/ascii.js`** : l’effet. Photo réduite en grille → un caractère par pixel (clair = `@`, sombre = espace) → particules avec ressort et frottement → le doigt repousse les caractères → une lentille découpe le visage en couleur → fonction de nettoyage.
+- **`src/ascii.js`** : l’effet. Photo réduite en grille → petits points blancs dont la taille suit la luminosité → particules avec ressort et frottement → le doigt repousse les points → fonction de nettoyage.
 - **`src/style.css`** : couleurs en variables (`--bg`, `--text`, `--accent`…), police Nunito, animations douces.
-- **`public/`** : `music.mp3` et `portraits/` (`pX_gray.webp` = caractères, `pX_face.webp` = couleur à fond transparent).
+- **`public/`** : `music.mp3` et `portraits/` (`pX_gray.webp` = source en noir et blanc des points).

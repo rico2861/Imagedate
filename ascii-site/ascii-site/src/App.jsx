@@ -57,8 +57,8 @@ export default function App() {
     if (!entered) return;
     let stop, cancelled = false;
     const p = CONFIG.portraits[portrait];
-    Promise.all([loadImage(p.gray), loadImage(p.color)]).then(([gray, color]) => {
-      if (!cancelled) stop = startAscii(canvasRef.current, { gray, color });
+    loadImage(p.gray).then((gray) => {
+      if (!cancelled) stop = startAscii(canvasRef.current, { gray });
     });
     return () => { cancelled = true; if (stop) stop(); };
   }, [entered, portrait]);
