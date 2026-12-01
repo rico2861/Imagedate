@@ -74,6 +74,14 @@ export default function App() {
     <>
       {!entered && (
         <div className="splash">
+          <div className="ambient" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => (
+              <span className={`balloon balloon-${i + 1}`} key={i} />
+            ))}
+            {Array.from({ length: 14 }, (_, i) => (
+              <span className={`sparkle sparkle-${i + 1}`} key={i} />
+            ))}
+          </div>
           <p>{CONFIG.splashText}</p>
           <button onClick={enter}>{CONFIG.splashButton}</button>
         </div>
@@ -84,9 +92,19 @@ export default function App() {
           <button className={"music" + (playing ? "" : " off")} onClick={toggleMusic} aria-label="Musique">♪</button>
 
           <main className="stage">
+            <div className="ambient stage-ambient" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, i) => (
+                <span className={`balloon balloon-${i + 1}`} key={i} />
+              ))}
+              {Array.from({ length: 14 }, (_, i) => (
+                <span className={`sparkle sparkle-${i + 1}`} key={i} />
+              ))}
+            </div>
             <p className="line" key={lineIdx}>{CONFIG.lines[lineIdx]}</p>
 
-            <canvas ref={canvasRef} />
+            <div className="portrait-frame">
+              <canvas ref={canvasRef} />
+            </div>
 
             {n > 1 && (
               <div className="thumbs">

@@ -3,7 +3,7 @@
 //  startAscii(canvas, { gray, color }) → renvoie une fonction "stop" pour tout nettoyer
 // ─────────────────────────────────────────────────────────────
 const CHARS = "@%#?*+=-:. "; // du plus clair (@) au plus sombre (espace)
-const CELL = 5;              // taille d’une case en px (plus petit = plus fin)
+const CELL = 4;              // taille d’une case en px (plus petit = plus fin)
 const PUSH_RADIUS = 90;      // zone où le doigt repousse les caractères
 
 export function startAscii(canvas, { gray, color }) {
@@ -64,6 +64,15 @@ export function startAscii(canvas, { gray, color }) {
   function frame(now) {
     const t = now - start;
     ctx.clearRect(0, 0, W, H); // fond transparent : on voit la couleur de la page
+
+    // Couleur discrète sous les caractères : la ressemblance reste visible
+    const reveal = Math.min(1, Math.max(0, (t - 2200) / 1800));
+    if (reveal > 0) {
+      ctx.globalAlpha = 0.22 * reveal;
+      ctx.drawImage(color, 0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
     ctx.font = `${CELL + 3}px ui-monospace, Menlo, monospace`;
     ctx.textBaseline = "top";
 
@@ -103,10 +112,8 @@ export function startAscii(canvas, { gray, color }) {
     const ty = pointer.active ? pointer.y : H * (0.42 + 0.17 * Math.sin(t / 1700 + 1));
     lensPos.x += (tx - lensPos.x) * 0.12;
     lensPos.y += (ty - lensPos.y) * 0.12;
-    const reveal = Math.min(1, Math.max(0, (t - 2600) / 1600)); // apparaît après l’assemblage
-
     if (reveal > 0) {
-      const R = pointer.active ? 135 : 110;
+      const R = pointer.active ? 155 : Math.min(W, H) * 0.38;
       lctx.globalCompositeOperation = "source-over";
       lctx.clearRect(0, 0, W, H);
       lctx.drawImage(color, 0, 0, W, H);
