@@ -3,7 +3,7 @@
 // ═══════════════════════════════════════════════════════════
 export const CONFIG = {
   // Écran d’accueil (le toucher lance la musique : les navigateurs l’exigent)
-  splashText: "Adou, je fais quelque chose pour toi, sois drôle et attirant.",
+  splashText: "Adou, j’ai créé ce petit univers rien que pour toi.",
   splashButton: "Ouvrir",
 
   // Phrases qui défilent doucement au-dessus du portrait
