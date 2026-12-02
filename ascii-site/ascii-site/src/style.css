@@ -1,11 +1,11 @@
 /* ── COULEURS : change-les ici ── */
-:root { --bg: #050814; --text: #f4e9e1; --muted: #aab4d6; --accent: #e7a4a8; --line: #3a2e2b; }
+:root { --bg: #000; --text: #f4e9e1; --muted: #aab4d6; --accent: #e7a4a8; --line: #3a2e2b; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body, #root { margin: 0; min-height: 100%; }
 body {
-  background: radial-gradient(ellipse at 50% 35%, #1a2040 0%, #0b1021 48%, var(--bg) 100%); background-attachment: fixed; color: var(--text);
+  background: var(--bg); color: var(--text);
   font-family: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
