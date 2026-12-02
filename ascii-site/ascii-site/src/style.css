@@ -79,9 +79,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .surprise { position: relative; z-index: 2; display: grid; justify-items: center; gap: 8px; max-width: min(100%, 34rem); text-align: center; }
 .surpriseBtn {
-  position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
-  border: 1px solid rgba(231,164,168,.35); border-radius: 50%;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px;
+  padding: 9px 16px; border: 1px solid rgba(231,164,168,.35); border-radius: 999px;
   background: rgba(231,164,168,.07); color: var(--text);
+  font: inherit; font-size: .92rem;
   transition: background .2s ease, border-color .2s ease, transform .2s ease;
 }
 .surpriseBtn:hover { transform: translateY(-2px); background: rgba(231,164,168,.14); border-color: var(--accent); }
