@@ -10,13 +10,13 @@ export function startAscii(canvas, { gray }) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2); // net sur écrans Retina
   const ratio = gray.height / gray.width;
   // largeur : max 560 px, et la hauteur ne dépasse jamais 62 % de l’écran
-  const W = Math.floor(Math.min(window.innerWidth - 24, 560, (window.innerHeight * 0.62) / ratio));
+  const W = Math.floor(Math.min(window.innerWidth - 50, 542, (window.innerHeight * 0.62) / ratio));
   const H = Math.round(W * ratio);
 
   canvas.width = W * dpr;
   canvas.height = H * dpr;
   canvas.style.width = W + "px";
-  canvas.style.height = H + "px";
+  canvas.style.height = "auto";
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   // 1) LECTURE DE LA PHOTO : on la réduit à (colonnes × lignes) pixels,

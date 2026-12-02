@@ -3,7 +3,7 @@
 // ═══════════════════════════════════════════════════════════
 export const CONFIG = {
   // Écran d’accueil (le toucher lance la musique : les navigateurs l’exigent)
-  splashText: "Adou, j’avais envie de te préparer une petite surprise.",
+  splashText: "Adou, j’ai fait ça en pensant à toi.",
   splashButton: "Ouvrir",
 
   // Phrases qui défilent doucement au-dessus du portrait
@@ -22,7 +22,7 @@ export const CONFIG = {
   portraitSeconds: 10,
 
   // Message
-  letterButton: "Lire mon message",
+  letterButton: "Lire mon texte",
   letterTitle: "Un petit message",
   letter: [
     "Salut Adou,",
