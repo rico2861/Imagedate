@@ -26,6 +26,7 @@ export const CONFIG = {
   letterTitle: "Un petit message",
   letter: [
     "Salut Adou,",
+    "Comme tu as tes règles en ce moment, j’aimerais te chouchouter avec des sushis, du chocolat et de la crème.",
     "Je pense à toi constamment. Limite, mon cerveau devrait demander des heures supplémentaires.",
     "Je veux te rendre heureuse, et pas juste heureuse : la femme la plus heureuse du monde.",
     "Je t’aime, je t’ai aimée, et je compte continuer à t’aimer.",
