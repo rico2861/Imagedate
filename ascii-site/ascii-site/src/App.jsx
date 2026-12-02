@@ -22,8 +22,7 @@ export default function App() {
   const [letterOpen, setLetterOpen] = useState(false);
   const n = CONFIG.portraits.length;
 
-  // 1) MUSIQUE : on essaie de la lancer dès l’affichage.
-  //    Si le navigateur refuse (cas le plus courant), l’écran d’accueil attend un toucher.
+  // 1) MUSIQUE : on tente la lecture automatique sans quitter l’écran d’accueil.
   useEffect(() => {
     const audio = new Audio(CONFIG.music);
     audio.loop = true; // rejoue en boucle quand elle est terminée
@@ -32,7 +31,7 @@ export default function App() {
     audio.addEventListener("play", () => setPlaying(true));
     audio.addEventListener("pause", () => setPlaying(false));
     audio.addEventListener("ended", () => { audio.currentTime = 0; audio.play(); }); // sécurité
-    audio.play().then(() => setEntered(true)).catch(() => {});
+    audio.play().catch(() => {});
     return () => audio.pause();
   }, []);
 
