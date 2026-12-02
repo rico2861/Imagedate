@@ -26,12 +26,12 @@ export const CONFIG = {
   letterTitle: "Un petit message",
   letter: [
     "Salut Adou,",
-    "Je pense à toi constamment — limite, mon cerveau devrait demander des heures supplémentaires.",
+    "Je pense à toi constamment. Limite, mon cerveau devrait demander des heures supplémentaires.",
     "Je veux te rendre heureuse, et pas juste heureuse : la femme la plus heureuse du monde.",
     "Je t’aime, je t’ai aimée, et je compte continuer à t’aimer.",
     "Rico veut partager avec toi tout cet amour… même les dernières parts de pizza.",
   ],
-  signature: "— Rico",
+  signature: "Rico",
   closeButton: "Fermer",
 
   // Portraits en noir et blanc, rendus en petits points
