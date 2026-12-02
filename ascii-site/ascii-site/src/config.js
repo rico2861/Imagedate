@@ -22,7 +22,7 @@ export const CONFIG = {
   portraitSeconds: 10,
 
   // Message
-  letterButton: "Lire mon texte",
+  letterButton: "Un petit mot pour toi",
   letterTitle: "Un petit message",
   letter: [
     "Salut Adou,",
