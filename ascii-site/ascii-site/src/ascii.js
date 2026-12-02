@@ -9,8 +9,8 @@ export function startAscii(canvas, { gray }) {
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2); // net sur écrans Retina
   const ratio = gray.height / gray.width;
-  // largeur : max 560 px, et la hauteur ne dépasse jamais 62 % de l’écran
-  const W = Math.floor(Math.min(window.innerWidth - 50, 542, (window.innerHeight * 0.62) / ratio));
+  // Portraits plus grands sur ordinateur, avec une hauteur adaptee aux petits ecrans.
+  const W = Math.floor(Math.min(window.innerWidth - 32, 760, (window.innerHeight * 0.84) / ratio));
   const H = Math.round(W * ratio);
 
   canvas.width = W * dpr;

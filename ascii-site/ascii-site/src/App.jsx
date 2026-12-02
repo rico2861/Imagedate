@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { startAscii } from "./ascii.js";
 import { CONFIG } from "./config.js";
+import NightScene from "./NightScene.jsx";
 
 // Charge une image et renvoie une Promise
 const loadImage = (src) =>
@@ -55,12 +56,30 @@ export default function App() {
   // 3) PORTRAIT ASCII : démarre après l’accueil, relancé à chaque changement de portrait
   useEffect(() => {
     if (!entered) return;
-    let stop, cancelled = false;
+    let stop, resizeFrame, cancelled = false, gray;
     const p = CONFIG.portraits[portrait];
-    loadImage(p.gray).then((gray) => {
-      if (!cancelled) stop = startAscii(canvasRef.current, { gray });
+    const render = () => {
+      if (!gray || cancelled) return;
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        if (cancelled) return;
+        if (stop) stop();
+        stop = startAscii(canvasRef.current, { gray });
+      });
+    };
+    loadImage(p.gray).then((image) => {
+      if (!cancelled) {
+        gray = image;
+        render();
+      }
     });
-    return () => { cancelled = true; if (stop) stop(); };
+    window.addEventListener("resize", render);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("resize", render);
+      cancelAnimationFrame(resizeFrame);
+      if (stop) stop();
+    };
   }, [entered, portrait]);
 
   // 4) PHOTO SUIVANTE automatiquement (en pause quand le message est ouvert)
@@ -103,17 +122,22 @@ export default function App() {
 
           <main className="stage">
             <div className="ambient stage-ambient" aria-hidden="true">
-              {Array.from({ length: 8 }, (_, i) => (
-                <span className={`balloon balloon-${i + 1}`} key={i} />
-              ))}
               {Array.from({ length: 14 }, (_, i) => (
                 <span className={`sparkle sparkle-${i + 1}`} key={i} />
               ))}
             </div>
             <p className="line" key={lineIdx}>{CONFIG.lines[lineIdx]}</p>
 
+            <NightScene />
+
             <div className="portrait-frame">
               <canvas ref={canvasRef} />
+              {portrait === 0 && (
+                <div className="wave-greeting" role="img" aria-label="Coucou !">
+                  <span aria-hidden="true">👋</span>
+                  <span aria-hidden="true">Coucou !</span>
+                </div>
+              )}
             </div>
 
             {n > 1 && (
