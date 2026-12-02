@@ -2,7 +2,7 @@
 //  Moteur de l'effet : portrait vivant en points noir et blanc
 //  startAscii(canvas, { gray }) → renvoie une fonction "stop" pour tout nettoyer
 // ─────────────────────────────────────────────────────────────
-const CELL = 4;              // taille d’une case en px (plus petit = plus fin)
+const CELL = 5;              // Limite le nombre de particules pour garder l'animation fluide.
 const PUSH_RADIUS = 90;      // zone où le doigt repousse les caractères
 
 export function startAscii(canvas, { gray }) {
@@ -38,12 +38,12 @@ export function startAscii(canvas, { gray }) {
       const l = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
       if (l < 0.07) continue; // fond noir : rien à dessiner
       const a = Math.random() * Math.PI * 2;
-      const r = 150 + Math.random() * 350;
+      const r = 8 + Math.random() * 14;
       cells.push({
         hx: x * CELL, hy: y * CELL,
         x: x * CELL + Math.cos(a) * r, y: y * CELL + Math.sin(a) * r,
         vx: 0, vy: 0, l, gx: x, gy: y,
-        delay: Math.random() * 500,
+        delay: (y / rows) * 180 + Math.random() * 30,
       });
     }
   }
