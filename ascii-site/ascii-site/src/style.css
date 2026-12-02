@@ -94,6 +94,12 @@ button:focus-visible { outline: 3px solid #fff1c9; outline-offset: 3px; }
 .letter { max-width: 420px; width: 100%; max-height: 88vh; overflow: auto; padding: 28px 24px; background: #201816; border-radius: 22px; text-align: center; }
 .letter h2 { margin: 0 0 16px; font-size: 1.05rem; font-weight: 700; color: var(--muted); }
 .letter p { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.6; opacity: 0; animation: fade .9s ease forwards; }
+.letter-illustrations { display: block; width: min(100%, 360px); height: auto; margin: 4px auto 18px; overflow: visible; }
+.dot-face circle { animation: dot-twinkle 1.8s ease-in-out infinite alternate; }
+.dot-face circle:nth-child(even) { animation-delay: -.9s; }
+.pizza-slice { transform-box: fill-box; transform-origin: center; animation: pizza-wiggle 1.6s ease-in-out infinite alternate; }
+.snack-team { animation: snack-bounce 2s ease-in-out infinite; }
+.chocolate-bar { animation: chocolate-nod 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
 .letter .sign { color: var(--accent); font-weight: 600; }
 .letter button { margin-top: 8px; padding: 9px 22px; border-radius: 999px; border: 1px solid var(--line); background: none; }
 
@@ -108,6 +114,10 @@ button:focus-visible { outline: 3px solid #fff1c9; outline-offset: 3px; }
   70% { opacity: 1; }
   82% { opacity: 0; transform: translate(44px, 24px); }
 }
+@keyframes dot-twinkle { from { opacity: .5; } to { opacity: 1; } }
+@keyframes pizza-wiggle { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes snack-bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes chocolate-nod { from { rotate: -3deg; } to { rotate: 3deg; } }
 @keyframes wave-hand { 0%,100% { rotate: 0deg; } 25% { rotate: 20deg; } 75% { rotate: -10deg; } }
 @media (max-width: 480px) {
   .stage { gap: 12px; padding-left: 12px; padding-right: 12px; }

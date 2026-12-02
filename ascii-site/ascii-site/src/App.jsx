@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { startAscii } from "./ascii.js";
 import { CONFIG } from "./config.js";
 import NightScene from "./NightScene.jsx";
+import LetterIllustrations from "./LetterIllustrations.jsx";
 
 // Charge une image et renvoie une Promise
 const loadImage = (src) =>
@@ -159,6 +160,7 @@ export default function App() {
             {CONFIG.letter.map((t, i) => (
               <p key={i} style={{ animationDelay: `${0.3 + i * 0.9}s` }}>{t}</p>
             ))}
+            <LetterIllustrations />
             <p className="sign" style={{ animationDelay: `${0.3 + CONFIG.letter.length * 0.9}s` }}>{CONFIG.signature}</p>
             <button onClick={() => setLetterOpen(false)}>{CONFIG.closeButton}</button>
           </div>

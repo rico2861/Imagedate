@@ -9,7 +9,6 @@ export const CONFIG = {
   // Phrases qui défilent doucement au-dessus du portrait
   lines: [
     "Je ne sais pas très bien dire les choses, alors j’ai écrit du code.",
-    "Chaque petit point ici, c’est ton visage.",
     "Je pense à toi plus souvent que je ne l’avoue.",
   ],
   lineSeconds: 5, // durée d’affichage de chaque phrase
@@ -26,11 +25,9 @@ export const CONFIG = {
   letterTitle: "Un petit message",
   letter: [
     "Salut Adou,",
-    "Comme tu as tes règles en ce moment, j’aimerais te chouchouter avec des sushis, du chocolat et de la crème.",
     "Je pense à toi constamment. Limite, mon cerveau devrait demander des heures supplémentaires.",
     "Je veux te rendre heureuse, et pas juste heureuse : la femme la plus heureuse du monde.",
     "Je t’aime, je t’ai aimée, et je compte continuer à t’aimer.",
-    "Rico veut partager avec toi tout cet amour… même les dernières parts de pizza.",
   ],
   signature: "Rico",
   closeButton: "Fermer",
