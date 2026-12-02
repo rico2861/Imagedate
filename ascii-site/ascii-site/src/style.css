@@ -33,14 +33,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .scene-stars circle:nth-child(even) { animation-delay: -1.4s; }
 .moon-glow { animation: moon-glow 4s ease-in-out infinite alternate; transform-origin: center; }
 .scene-horizon { animation: horizon-glow 3.5s ease-in-out infinite alternate; }
-.runner { animation: runner-bob .34s ease-in-out infinite alternate; }
-.runner-man { animation-delay: -.17s; }
-.runner-leg, .runner-arm { transform-box: fill-box; transform-origin: top center; }
-.runner-leg-front, .runner-arm-back { animation: run-forward .42s ease-in-out infinite alternate; }
-.runner-leg-back, .runner-arm-front { animation: run-back .42s ease-in-out infinite alternate; }
-.runner-man .runner-leg-front, .runner-man .runner-arm-back { animation-delay: -.21s; }
-.runner-man .runner-leg-back, .runner-man .runner-arm-front { animation-delay: -.21s; }
-.runner-heart { transform-box: fill-box; transform-origin: center; animation: heart-beat .9s ease-in-out infinite; }
+.shooting-star { animation: shooting-star 5s ease-in-out infinite; }
 .portrait-frame {
   position: relative; z-index: 2; display: flex; justify-content: center; width: min(760px, calc(100vw - 32px));
 }
@@ -109,10 +102,11 @@ button:focus-visible { outline: 3px solid #fff1c9; outline-offset: 3px; }
 @keyframes star-twinkle { from { opacity: .35; } to { opacity: 1; } }
 @keyframes moon-glow { from { opacity: .55; } to { opacity: .95; } }
 @keyframes horizon-glow { from { opacity: .45; } to { opacity: .95; } }
-@keyframes runner-bob { from { translate: 0 1px; } to { translate: 0 -3px; } }
-@keyframes run-forward { from { transform: rotate(-24deg); } to { transform: rotate(28deg); } }
-@keyframes run-back { from { transform: rotate(28deg); } to { transform: rotate(-24deg); } }
-@keyframes heart-beat { 0%, 100% { scale: .85; } 50% { scale: 1.2; } }
+@keyframes shooting-star {
+  0%, 65%, 100% { opacity: 0; transform: translate(0, 0); }
+  70% { opacity: 1; }
+  82% { opacity: 0; transform: translate(44px, 24px); }
+}
 @keyframes wave-hand { 0%,100% { rotate: 0deg; } 25% { rotate: 20deg; } 75% { rotate: -10deg; } }
 @media (max-width: 480px) {
   .stage { gap: 12px; padding-left: 12px; padding-right: 12px; }
