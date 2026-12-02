@@ -39,8 +39,5 @@ export const CONFIG = {
     { gray: "/portraits/p1_gray.webp" },
     { gray: "/portraits/p2_gray.webp" },
     { gray: "/portraits/p3_gray.webp" },
-    ...Array.from({ length: 28 }, (_, index) => ({
-      gray: `/portraits/gallery/slide-${String(index + 1).padStart(2, "0")}.jpg`,
-    })),
   ],
 };
