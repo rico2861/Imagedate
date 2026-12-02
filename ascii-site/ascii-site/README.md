@@ -44,4 +44,4 @@ Les navigateurs (surtout sur téléphone) **interdisent de lancer du son sans un
   Le `return` dessine : l’accueil, le bouton ♪, la phrase, le portrait, les miniatures, le bouton du message.
 - **`src/ascii.js`** : l’effet. Photo réduite en grille → petits points blancs dont la taille suit la luminosité → particules avec ressort et frottement → le doigt repousse les points → fonction de nettoyage.
 - **`src/style.css`** : couleurs en variables (`--bg`, `--text`, `--accent`…), police Nunito, animations douces.
-- **`public/`** : `music.mp3` et `portraits/` (`pX_gray.webp` = source en noir et blanc des points).
+- **`public/`** : `music.mp3` et `portraits/` (`pX_gray.webp` + les 28 photos de `gallery/` = sources noir et blanc des points).

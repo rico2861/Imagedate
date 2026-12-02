@@ -70,6 +70,16 @@ export default function App() {
     return () => clearTimeout(id);
   }, [entered, portrait, letterOpen, n]);
 
+  useEffect(() => {
+    if (!entered || letterOpen) return;
+    const navigate = (event) => {
+      if (event.key === "ArrowLeft") setPortrait((i) => (i + n - 1) % n);
+      if (event.key === "ArrowRight") setPortrait((i) => (i + 1) % n);
+    };
+    window.addEventListener("keydown", navigate);
+    return () => window.removeEventListener("keydown", navigate);
+  }, [entered, letterOpen, n]);
+
   return (
     <>
       {!entered && (
@@ -107,12 +117,10 @@ export default function App() {
             </div>
 
             {n > 1 && (
-              <div className="thumbs">
-                {CONFIG.portraits.map((p, i) => (
-                  <button key={i} className={"thumb" + (i === portrait ? " on" : "")} onClick={() => setPortrait(i)} aria-label={`Photo ${i + 1}`}>
-                    <img src={p.gray} alt="" />
-                  </button>
-                ))}
+              <div className="slide-controls" role="group" aria-label="Navigation du diaporama">
+                <button onClick={() => setPortrait((i) => (i + n - 1) % n)} aria-label="Photo précédente">‹</button>
+                <span aria-live="polite">{String(portrait + 1).padStart(2, "0")} <i>/</i> {String(n).padStart(2, "0")}</span>
+                <button onClick={() => setPortrait((i) => (i + 1) % n)} aria-label="Photo suivante">›</button>
               </div>
             )}
 

@@ -9,7 +9,7 @@ export const CONFIG = {
   // Phrases qui défilent doucement au-dessus du portrait
   lines: [
     "Je ne sais pas très bien dire les choses, alors j’ai écrit du code.",
-    "Chaque petit caractère ici, c’est ton visage.",
+    "Chaque petit point ici, c’est ton visage.",
     "Je pense à toi plus souvent que je ne l’avoue.",
   ],
   lineSeconds: 5, // durée d’affichage de chaque phrase
@@ -39,5 +39,8 @@ export const CONFIG = {
     { gray: "/portraits/p1_gray.webp" },
     { gray: "/portraits/p2_gray.webp" },
     { gray: "/portraits/p3_gray.webp" },
+    ...Array.from({ length: 28 }, (_, index) => ({
+      gray: `/portraits/gallery/slide-${String(index + 1).padStart(2, "0")}.jpg`,
+    })),
   ],
 };
