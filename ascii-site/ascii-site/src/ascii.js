@@ -82,11 +82,65 @@ export function startAscii(canvas, { gray }) {
       const wave = Math.max(0, 1 - Math.abs(c.hy - sweep) / 40) * 0.35;
       const v = Math.min(1, Math.max(0, c.l + flicker + wave));
       const radius = 0.35 + v * 1.35;
-      ctx.fillStyle = "#fff";
+      const warmth = Math.min(1, Math.max(0, (v - 0.07) / 0.78));
+      const red = 255;
+      const green = Math.round(warmth < 0.55
+        ? 70 + (153 - 70) * (warmth / 0.55)
+        : 153 + (241 - 153) * ((warmth - 0.55) / 0.45));
+      const blue = warmth < 0.55
+        ? 82
+        : Math.round(82 + (200 - 82) * ((warmth - 0.55) / 0.45));
+      ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${Math.min(1, 0.42 + v)})`;
       ctx.beginPath();
       ctx.arc(c.x + CELL / 2, c.y + CELL / 2, radius, 0, Math.PI * 2);
       ctx.fill();
     }
+
+    // Un fil rouge lumineux traverse le portrait, comme dans la maquette.
+    const firstCurve = [
+      [-W * 0.08, H * 0.57], [W * 0.15, H * 0.48],
+      [W * 0.25, H * 0.78], [W * 0.46, H * 0.54],
+    ];
+    const secondCurve = [
+      firstCurve[3], [W * 0.62, H * 0.30],
+      [W * 0.80, H * 0.78], [W * 1.08, H * 0.49],
+    ];
+    const threadPoint = (curve, progress) => {
+      const inverse = 1 - progress;
+      return {
+        x: inverse ** 3 * curve[0][0] + 3 * inverse ** 2 * progress * curve[1][0]
+          + 3 * inverse * progress ** 2 * curve[2][0] + progress ** 3 * curve[3][0],
+        y: inverse ** 3 * curve[0][1] + 3 * inverse ** 2 * progress * curve[1][1]
+          + 3 * inverse * progress ** 2 * curve[2][1] + progress ** 3 * curve[3][1],
+      };
+    };
+    const threadProgress = (t % 4200) / 4200;
+    const spark = threadProgress < 0.5
+      ? threadPoint(firstCurve, threadProgress * 2)
+      : threadPoint(secondCurve, (threadProgress - 0.5) * 2);
+    const threadGradient = ctx.createLinearGradient(0, H * 0.5, W, H * 0.5);
+    threadGradient.addColorStop(0, "rgba(255, 91, 73, .2)");
+    threadGradient.addColorStop(0.5, "rgba(255, 74, 91, .95)");
+    threadGradient.addColorStop(1, "rgba(255, 177, 91, .28)");
+    ctx.save();
+    ctx.globalAlpha = 0.7 + Math.sin(t / 700) * 0.15;
+    ctx.beginPath();
+    ctx.moveTo(...firstCurve[0]);
+    ctx.bezierCurveTo(...firstCurve[1], ...firstCurve[2], ...firstCurve[3]);
+    ctx.bezierCurveTo(...secondCurve[1], ...secondCurve[2], ...secondCurve[3]);
+    ctx.strokeStyle = threadGradient;
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = "round";
+    ctx.shadowColor = "#ff574f";
+    ctx.shadowBlur = 12;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(spark.x, spark.y, 2.2, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffe6b5";
+    ctx.shadowColor = "#ff765f";
+    ctx.shadowBlur = 16;
+    ctx.fill();
+    ctx.restore();
 
     raf = requestAnimationFrame(frame);
   }

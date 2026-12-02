@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { startAscii } from "./ascii.js";
 import { CONFIG } from "./config.js";
-import NightScene from "./NightScene.jsx";
 import LetterIllustrations from "./LetterIllustrations.jsx";
 
 const surprises = [
@@ -112,9 +111,6 @@ export default function App() {
       {!entered && (
         <div className="splash">
           <div className="ambient" aria-hidden="true">
-            {Array.from({ length: 8 }, (_, i) => (
-              <span className={`balloon balloon-${i + 1}`} key={i} />
-            ))}
             {Array.from({ length: 14 }, (_, i) => (
               <span className={`sparkle sparkle-${i + 1}`} key={i} />
             ))}
@@ -135,8 +131,6 @@ export default function App() {
               ))}
             </div>
             <p className="line" key={lineIdx}>{CONFIG.lines[lineIdx]}</p>
-
-            <NightScene />
 
             <div className="portrait-frame">
               <canvas ref={canvasRef} />
