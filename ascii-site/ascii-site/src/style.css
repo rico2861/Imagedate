@@ -77,6 +77,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .slide-controls button:hover { transform: scale(1.08); border-color: var(--accent); background: rgba(231,164,168,.12); }
 
+.surprise { position: relative; z-index: 2; display: grid; justify-items: center; gap: 8px; max-width: min(100%, 34rem); text-align: center; }
+.surpriseBtn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px;
+  padding: 9px 16px; border: 1px solid rgba(231,164,168,.35); border-radius: 999px;
+  background: rgba(231,164,168,.07); color: var(--text); font-size: .92rem;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.surpriseBtn:hover { transform: translateY(-2px); background: rgba(231,164,168,.14); border-color: var(--accent); }
+.surpriseBtn > svg { width: 17px; height: 17px; fill: var(--accent); }
+.surprise-note { max-width: 34ch; margin: 0; color: #ffe8d9; font-size: clamp(.92rem, 2vw, 1.05rem); line-height: 1.45; text-wrap: balance; animation: surprise-appear .45s ease both; }
+.surprise-hearts { position: absolute; inset: 0; pointer-events: none; }
+.surprise-hearts svg { position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; fill: var(--accent); opacity: 0; animation: heart-pop .8s ease-out both; }
+.surprise-hearts svg:nth-child(1) { --heart-x: -42px; --heart-y: -30px; }
+.surprise-hearts svg:nth-child(2) { --heart-x: 0px; --heart-y: -42px; animation-delay: .06s; }
+.surprise-hearts svg:nth-child(3) { --heart-x: 42px; --heart-y: -28px; animation-delay: .12s; }
+
 .letterBtn {
   position: relative; z-index: 2; min-height: 46px; padding: 11px 22px; border: 0; border-radius: 999px;
   background: var(--accent); color: #2a1a1b; font-size: 1rem; font-weight: 800;
@@ -122,6 +138,12 @@ button:focus-visible { outline: 3px solid #fff1c9; outline-offset: 3px; }
 @keyframes chocolate-nod { from { rotate: -3deg; } to { rotate: 3deg; } }
 @keyframes dessert-wobble { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
 @keyframes bottle-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
+@keyframes surprise-appear { from { opacity: 0; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
+@keyframes heart-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+  25% { opacity: .9; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--heart-x)), calc(-50% + var(--heart-y))) scale(1.1); }
+}
 @keyframes wave-hand { 0%,100% { rotate: 0deg; } 25% { rotate: 20deg; } 75% { rotate: -10deg; } }
 @media (max-width: 480px) {
   .stage { gap: 12px; padding-left: 12px; padding-right: 12px; }

@@ -4,6 +4,13 @@ import { CONFIG } from "./config.js";
 import NightScene from "./NightScene.jsx";
 import LetterIllustrations from "./LetterIllustrations.jsx";
 
+const surprises = [
+  "Tu es mon moment préféré de la journée.",
+  "Ton sourire mérite son propre ciel étoilé.",
+  "Petit rappel : tu es incroyable, même les jours où tu en doutes.",
+  "Je t’aime plus que mon cerveau aime penser à toi. Et il y pense tout le temps.",
+];
+
 // Charge une image et renvoie une Promise
 const loadImage = (src) =>
   new Promise((resolve, reject) => {
@@ -21,6 +28,7 @@ export default function App() {
   const [portrait, setPortrait] = useState(0);     // quel portrait est affiché
   const [lineIdx, setLineIdx] = useState(0);       // quelle phrase est affichée
   const [letterOpen, setLetterOpen] = useState(false);
+  const [surpriseIndex, setSurpriseIndex] = useState(null);
   const n = CONFIG.portraits.length;
 
   // 1) MUSIQUE : on tente la lecture automatique sans quitter l’écran d’accueil.
@@ -147,6 +155,30 @@ export default function App() {
                 <button onClick={() => setPortrait((i) => (i + 1) % n)} aria-label="Photo suivante">›</button>
               </div>
             )}
+
+            <div className="surprise">
+              <button
+                className="surpriseBtn"
+                onClick={() => setSurpriseIndex((i) => (i === null ? 0 : (i + 1) % surprises.length))}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                </svg>
+                {surpriseIndex === null ? "Une petite surprise" : "Encore une pensée"}
+                <span className="surprise-hearts" key={surpriseIndex} aria-hidden="true">
+                  {[0, 1, 2].map((heart) => (
+                    <svg viewBox="0 0 24 24" key={heart}>
+                      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                    </svg>
+                  ))}
+                </span>
+              </button>
+              {surpriseIndex !== null && (
+                <p className="surprise-note" key={surpriseIndex} aria-live="polite">
+                  {surprises[surpriseIndex]}
+                </p>
+              )}
+            </div>
 
             <button className="letterBtn" onClick={() => setLetterOpen(true)}>{CONFIG.letterButton}</button>
           </main>
